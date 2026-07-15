@@ -1,19 +1,24 @@
 import React from 'react'
 import Die from "./components/Die"
+import { nanoid } from "nanoid"
 
 export default function App() {
   const [dice, setDice] = React.useState(generateAllNewDice())
   function generateAllNewDice() {
     return new Array(10)
             .fill(0)
-            .map(() => Math.ceil(Math.random() * 6))
+            .map(() => ({ value:Math.ceil(Math.random() * 6), isHeld:false, id: nanoid() }))
   }
 
   function rollDice() {
     setDice(generateAllNewDice())
   }
+  
+  function hold(id) {
+    setDice(prevDice => prevDice.map(obj => obj.id === id ? {...obj, isHeld: !obj.isHeld} : obj))
+  }
 
-  const diceElements = dice.map(die => <Die value={die} />)
+  const diceElements = dice.map(obj => <Die key={obj.id} {...obj} hold={()=>hold(obj.id)} />)
   return (
     <main>
       <div className="dice-container">

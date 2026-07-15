@@ -11,7 +11,7 @@ export default function App() {
   }
 
   function rollDice() {
-    setDice(generateAllNewDice())
+    setDice(prevDice => prevDice.map( obj => obj.isHeld ? obj : {...obj, value:Math.ceil(Math.random() * 6)}))
   }
   
   function hold(id) {

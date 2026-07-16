@@ -5,8 +5,16 @@ import Confetti from 'react-confetti'
 
 export default function App() {
   const [dice, setDice] = React.useState(()=>generateAllNewDice())
+  const buttonRef = React.useRef(null)
+
   const gameWon = (dice.every(obj => obj.isHeld) && dice.every(obj => obj.value === dice[0].value))
-  
+
+  React.useEffect(() => {
+    if (gameWon)  { 
+      buttonRef.current.focus()
+    }
+  }, [gameWon])
+
   function generateAllNewDice() {
     return new Array(10)
             .fill(0)
@@ -38,7 +46,7 @@ export default function App() {
       <div className="dice-container">
         {diceElements}
       </div>
-      <button className="roll-dice" onClick={rollDice}>{gameWon ? 'New Game' : 'Roll'}</button>
+      <button ref={buttonRef} className="roll-dice" onClick={rollDice}>{gameWon ? 'New Game' : 'Roll'}</button>
     </main>
   )
 }

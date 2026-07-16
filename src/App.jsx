@@ -4,7 +4,7 @@ import { nanoid } from "nanoid"
 import Confetti from 'react-confetti'
 
 export default function App() {
-  const [dice, setDice] = React.useState(generateAllNewDice())
+  const [dice, setDice] = React.useState(()=>generateAllNewDice())
   const gameWon = (dice.every(obj => obj.isHeld) && dice.every(obj => obj.value === dice[0].value))
   
   function generateAllNewDice() {
@@ -14,7 +14,15 @@ export default function App() {
   }
 
   function rollDice() {
-    setDice(prevDice => gameWon ? generateAllNewDice() : prevDice.map( obj => obj.isHeld ? obj : {...obj, value:Math.ceil(Math.random() * 6)}))
+    if (!gameWon) {
+      setDice(oldDice => oldDice.map(die =>
+        die.isHeld ?
+          die :
+          { ...die, value: Math.ceil(Math.random() * 6) }
+      ))
+  } else {
+      setDice(generateAllNewDice())
+  }
   }
   
   function hold(id) {
